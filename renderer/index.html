@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>CBDC XSD Validator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <h1>Проверка XML по XSD</h1>
+
+  <!-- Переключатель режима -->
+  <div class="field mode-switch">
+    <label>
+      <input type="radio" name="mode" id="modeSingle" value="single" checked />
+      Одиночная проверка
+    </label>
+    <label>
+      <input type="radio" name="mode" id="modeBulk" value="bulk" />
+      Массовая проверка (папка XML + папка XSD)
+    </label>
+  </div>
+
+  <!-- ===== Одиночный режим ===== -->
+  <div id="singleSection">
+    <div class="field">
+      <label>Основной XSD:</label>
+      <div class="row">
+        <input type="text" id="xsdMain" readonly placeholder="не выбран" />
+        <button id="pickXsdMain">Выбрать…</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>
+        <input type="checkbox" id="skipImported" />
+        Не проверять по вложенному XSD
+      </label>
+    </div>
+
+    <div class="field" id="importedField">
+      <label>Вложенный XSD:</label>
+      <div class="row">
+        <input type="text" id="xsdImported" readonly placeholder="не выбран" />
+        <button id="pickXsdImported">Выбрать…</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>XML для проверки:</label>
+      <div class="row">
+        <input type="text" id="xmlFile" readonly placeholder="не выбран" />
+        <button id="pickXml">Выбрать…</button>
+      </div>
+    </div>
+
+    <div class="field" id="processContentsField">
+      <label>processContents для xs:any:</label>
+      <div class="row">
+        <select id="processContents">
+          <option value="lax" selected>lax — проверять, если объявление найдено</option>
+          <option value="strict">strict — требовать объявление, иначе ошибка</option>
+          <option value="skip">skip — не проверять содержимое</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Массовый режим ===== -->
+  <div id="bulkSection" class="hidden">
+    <div class="field">
+      <label>Папка с XSD:</label>
+      <div class="row">
+        <input type="text" id="xsdDir" readonly placeholder="не выбрана" />
+        <button id="pickXsdDir">Выбрать…</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Папка с XML:</label>
+      <div class="row">
+        <input type="text" id="xmlDir" readonly placeholder="не выбрана" />
+        <button id="pickXmlDir">Выбрать…</button>
+      </div>
+    </div>
+
+    <p class="hint">
+      Для каждого XML ищется одноимённый XSD (по имени файла без расширения).
+      Вложенный XSD не используется, <code>xs:any</code> проверяется в режиме <code>skip</code>.
+    </p>
+  </div>
+
+  <button id="validateBtn" class="primary">Проверить</button>
+
+  <div id="result" class="result hidden"></div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

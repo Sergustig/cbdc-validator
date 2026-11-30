@@ -1,0 +1,37 @@
+{
+    "name": "cbdc-validator",
+    "version": "1.0.0",
+    "description": "XSD validator for CBDC messages",
+    "main": "main.js",
+    "scripts": {
+        "start": "electron .",
+        "dist": "electron-builder"
+    },
+    "devDependencies": {
+        "electron": "^31.0.0",
+        "electron-builder": "^24.13.3"
+    },
+    "dependencies": {
+        "node-libxml": "^5.0.6"
+    },
+    "build": {
+        "appId": "com.sergus.cbdcvalidator",
+        "productName": "CBDC Validator",
+        "directories": {
+            "output": "dist"
+        },
+        "files": [
+            "main.js",
+            "preload.js",
+            "renderer/**/*",
+            "package.json"
+        ],
+        "win": {
+            "target": "nsis"
+        },
+        "nsis": {
+            "oneClick": false,
+            "allowToChangeInstallationDirectory": true
+        }
+    }
+}
